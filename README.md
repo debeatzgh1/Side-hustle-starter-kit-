@@ -1020,7 +1020,7 @@ window.addEventListener('scroll', () => {
     <script>
         const overlay = document.getElementById('gdev-overlay');
         const frame = document.getElementById('gdev-frame');
-        const profileUrl = "https://debeatzgh1.github.io/blogs";
+        const profileUrl = "https://digimartgh.blogspot.com/";
         
         let autoPopTimer = null;
         let isUserInteracted = false;
