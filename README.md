@@ -3,13 +3,13 @@
   #quizLauncher {
     position: fixed;
     right: 50px;
-    bottom: 50%;
+    bottom: 10%;
     transform: translateY(50%);
     background: #2563eb;
     color: #fff;
     border-radius: 50%;
-    width: 55px;
-    height: 55px;
+    width: 140px;
+    height: 120px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -900,7 +900,7 @@ window.addEventListener('scroll', () => {
 
         /* 1. LAUNCHER WITH ENTRANCE ANIMATION */
         #gdev-launcher {
-            position: fixed; left: 20px; top: 10%; transform: translateY(-50%);
+            position: fixed; left: 20px; top: 95%; transform: translateY(-50%);
             display: flex; align-items: center; gap: 12px;
             background: var(--dark-card); padding: 8px 18px 8px 8px;
             border-radius: 40px; cursor: pointer; z-index: 9999;
