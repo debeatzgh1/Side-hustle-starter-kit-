@@ -900,7 +900,7 @@ window.addEventListener('scroll', () => {
 
         /* 1. LAUNCHER WITH ENTRANCE ANIMATION */
         #gdev-launcher {
-            position: fixed; left: 20px; top: 50%; transform: translateY(-50%);
+            position: fixed; left: 20px; top: 10%; transform: translateY(-50%);
             display: flex; align-items: center; gap: 12px;
             background: var(--dark-card); padding: 8px 18px 8px 8px;
             border-radius: 40px; cursor: pointer; z-index: 9999;
@@ -995,7 +995,7 @@ window.addEventListener('scroll', () => {
             <div class="flex items-center gap-2">
                 <span class="text-[9px] text-[#34A853] font-bold uppercase tracking-widest">Active</span>
             </div>
-            <p class="text-[14px] font-medium text-gray-200">@debeatzgh</p>
+            <p class="text-[14px] font-medium text-gray-200">@</p>
         </div>
     </div>
 
