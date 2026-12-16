@@ -1,3 +1,415 @@
+<!-- Floating Button -->
+<style>
+  #quizLauncher {
+    position: fixed;
+    right: 50px;
+    bottom: 50%;
+    transform: translateY(50%);
+    background: #2563eb;
+    color: #fff;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 9999;
+    transition: 0.3s ease;
+  }
+  #quizLauncher:hover {
+    background: #1d4ed8;
+    transform: translateY(50%) scale(1.05);
+  }
+
+  /* MODAL */
+  .iframeModal-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;} to {opacity: 1;}
+  }
+
+  .iframeModal-box {
+    background: #fff;
+    width: 90%;
+    height: 90%;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    animation: pop 0.3s ease;
+  }
+
+  @keyframes pop {
+    from {transform: scale(0.85);} 
+    to {transform: scale(1);}
+  }
+
+  .iframeModal-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .closeModal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 9999;
+    font-size: 14px;
+  }
+</style>
+
+<div id="quizLauncher">Kit</div>
+
+<!-- Modal HTML -->
+<div class="iframeModal-bg" id="quizModal">
+  <div class="iframeModal-box">
+    <button class="closeModal" onclick="closeQuizModal()">Close</button>
+    <iframe src="https://debeatzgh1.github.io/Side-hustle-starter-kit-/"></iframe>
+  </div>
+</div>
+
+<!-- Script -->
+<script>
+  const launcher = document.getElementById("quizLauncher");
+  const modal = document.getElementById("quizModal");
+
+  launcher.onclick = () => {
+    modal.style.display = "flex";
+  };
+
+  function closeQuizModal() {
+    modal.style.display = "none";
+  }
+</script>
+<!-- ====== MULTI-GUIDE EBOOK LIBRARY (Full 10 Guides) ====== -->
+<style>
+  .library-container { max-width:100%; margin:auto; padding:20px; font-family:Arial, sans-serif; }
+  .tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  .tab-btn {
+    padding:10px 15px; background:#e5e7eb; border-radius:8px; cursor:pointer;
+    transition:0.3s; font-weight:bold; font-size:14px;
+  }
+  .tab-btn.active { background:#2563eb; color:#fff; }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+  .carousel { display:flex; overflow-x:auto; gap:15px; padding:10px 0; scroll-behavior:smooth; }
+  .carousel::-webkit-scrollbar { display:none; }
+  .guide-card {
+    background:#fff; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    min-width:260px; max-width:260px; flex:0 0 auto;
+  }
+  .guide-card img { width:100%; border-radius:12px 12px 0 0; }
+  .guide-content { padding:12px; }
+  .guide-title { font-size:16px; font-weight:bold; margin:8px 0; color:#111; }
+  .guide-desc { font-size:14px; color:#444; line-height:1.5; }
+  .guide-btn {
+    display:block; margin-top:10px; background:#22c55e; padding:8px; text-align:center;
+    color:white; font-weight:bold; border-radius:6px; text-decoration:none; cursor:pointer;
+  }
+  .full-post { display:none; margin-top:10px; padding:10px; background:#f9fafb; border-radius:8px; font-size:14px; line-height:1.6; }
+</style>
+
+<div class="library-container">
+  <h2>📚 Multi-Guide eBook Library: Start Your Side Hustle</h2>
+  <p>Swipe through carousels or click tabs to explore different side hustles. Tap "Read Guide" to expand and learn step-by-step.</p>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab-btn active" onclick="openTab(event,'freelance')">Freelancing</div>
+    <div class="tab-btn" onclick="openTab(event,'ecommerce')">E-commerce</div>
+    <div class="tab-btn" onclick="openTab(event,'content')">Content Creation</div>
+    <div class="tab-btn" onclick="openTab(event,'digital')">Digital Products</div>
+    <div class="tab-btn" onclick="openTab(event,'ai')">AI & Automation</div>
+  </div>
+
+  <!-- ========== FREELANCING ========== -->
+  <div id="freelance" class="tab-content active">
+    <h3>💼 Freelancing Hustles</h3>
+    <div class="carousel">
+
+      <!-- Freelance Writing -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="Freelance Writing">
+        <div class="guide-content">
+          <div class="guide-title">Start Freelance Writing</div>
+          <div class="guide-desc">Turn your writing skills into income by working with global clients.</div>
+          <div class="guide-btn" onclick="togglePost(this)">Read Guide</div>
+          <div class="full-post">
+            <b>Intro:</b> Freelance writing is one of the fastest side hustles you can start.<br><br>
+            <b>Steps:</b><br>
+            1. Pick a niche.<br>
+            2. Build writing samples.<br>
+            3. Join platforms like Upwork.<br>
+            4. Pitch clients.<br>
+            5. Deliver polished content.<br><br>
+            <b>Tools:</b> Grammarly, Google Docs.<br>
+            <b>Monetization:</b> $20–$100/article.<br><br>
+            <i>💬 What niche would you choose?</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Virtual Assistant -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="Virtual Assistant">
+        <div class="guide-content">
+          <div class="guide-title">Become a Virtual Assistant</div>
+          <div class="guide-desc">Offer email, scheduling, and admin support for entrepreneurs.</div>
+          <div class="guide-btn" onclick="togglePost(this)">Explore Steps</div>
+          <div class="full-post">
+            <b>Intro:</b> Entrepreneurs are overloaded. VAs help manage tasks remotely.<br><br>
+            <b>Steps:</b><br>
+            1. Learn admin basics.<br>
+            2. Create a portfolio.<br>
+            3. Sign up on VA platforms.<br>
+            4. Specialize in a niche.<br>
+            5. Scale with packages.<br><br>
+            <b>Tools:</b> Trello, Asana.<br>
+            <b>Monetization:</b> $10–$30/hr.<br><br>
+            <i>💬 Which task would you outsource first?</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Media Management -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="Social Media">
+        <div class="guide-content">
+          <div class="guide-title">Social Media Management</div>
+          <div class="guide-desc">Manage Instagram, TikTok, and Facebook campaigns for brands.</div>
+          <div class="guide-btn" onclick="togglePost(this)">Get Started</div>
+          <div class="full-post">
+            <b>Intro:</b> Brands struggle with consistent posting. Social media managers help.<br><br>
+            <b>Steps:</b><br>
+            1. Learn scheduling & analytics.<br>
+            2. Create sample campaigns.<br>
+            3. Pitch businesses.<br>
+            4. Use automation tools.<br>
+            5. Upsell ad management.<br><br>
+            <b>Tools:</b> Canva, Buffer.<br>
+            <b>Monetization:</b> $300–$1000/month.<br><br>
+            <i>💬 TikTok or Instagram — which grows faster?</i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== E-COMMERCE ========== -->
+  <div id="ecommerce" class="tab-content">
+    <h3>🛒 E-commerce Hustles</h3>
+    <div class="carousel">
+
+      <!-- Dropshipping -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="Dropshipping">
+        <div class="guide-content">
+          <div class="guide-title">Launch a Dropshipping Store</div>
+          <div class="guide-desc">Sell products online without holding inventory.</div>
+          <div class="guide-btn" onclick="togglePost(this)">See Blueprint</div>
+          <div class="full-post">
+            <b>Steps:</b><br>
+            1. Pick a trending niche.<br>
+            2. Build a Shopify store.<br>
+            3. Find suppliers.<br>
+            4. Run ads.<br>
+            5. Focus on service.<br><br>
+            <b>Tools:</b> Shopify, Spocket.<br>
+            <b>Profit:</b> 20–40% per sale.<br>
+          </div>
+        </div>
+      </div>
+
+      <!-- Print on Demand -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="Print on Demand">
+        <div class="guide-content">
+          <div class="guide-title">Print-on-Demand Business</div>
+          <div class="guide-desc">Sell custom T-shirts, mugs, and posters with no upfront cost.</div>
+          <div class="guide-btn" onclick="togglePost(this)">Learn More</div>
+          <div class="full-post">
+            <b>Steps:</b><br>
+            1. Pick a niche (quotes, fitness).<br>
+            2. Design in Canva.<br>
+            3. Connect Printful.<br>
+            4. Market on TikTok.<br>
+            5. Offer seasonal designs.<br><br>
+            <b>Profit:</b> $5–$15 per sale.<br>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CONTENT CREATION ========== -->
+  <div id="content" class="tab-content">
+    <h3>🎥 Content Creation Hustles</h3>
+    <div class="carousel">
+
+      <!-- Blogging -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="Blogging">
+        <div class="guide-content">
+          <div class="guide-title">Start a Blog</div>
+          <div class="guide-desc">Share knowledge, rank on Google, and earn with ads & affiliates.</div>
+          <div class="guide-btn" onclick="togglePost(this)">Read Guide</div>
+          <div class="full-post">
+            <b>Steps:</b><br>
+            1. Choose a niche.<br>
+            2. Set up WordPress/Blogger.<br>
+            3. Post SEO articles.<br>
+            4. Add affiliate links.<br>
+            5. Monetize with ads.<br>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="YouTube">
+        <div class="guide-content">
+          <div class="guide-title">Grow a YouTube Channel</div>
+          <div class="guide-desc">Teach, entertain, or review products and build an audience.</div>
+          <div class="guide-btn" onclick="togglePost(this)">See Steps</div>
+          <div class="full-post">
+            <b>Steps:</b><br>
+            1. Pick your niche.<br>
+            2. Plan 10 video ideas.<br>
+            3. Record with phone.<br>
+            4. Optimize titles & tags.<br>
+            5. Monetize with ads & sponsors.<br>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DIGITAL PRODUCTS ========== -->
+  <div id="digital" class="tab-content">
+    <h3>💡 Digital Product Hustles</h3>
+    <div class="carousel">
+
+      <!-- Ebooks -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="Ebook">
+        <div class="guide-content">
+          <div class="guide-title">Publish an eBook</div>
+          <div class="guide-desc">Write guides or stories and sell on Amazon Kindle or Gumroad.</div>
+          <div class="guide-btn" onclick="togglePost(this)">Read Guide</div>
+          <div class="full-post">
+            <b>Steps:</b><br>
+            1. Outline a useful topic.<br>
+            2. Write & edit.<br>
+            3. Design cover.<br>
+            4. Upload to Kindle.<br>
+            5. Promote on socials.<br>
+          </div>
+        </div>
+      </div>
+
+      <!-- Online Courses -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="Courses">
+        <div class="guide-content">
+          <div class="guide-title">Create an Online Course</div>
+          <div class="guide-desc">Teach skills with structured video lessons on platforms like Udemy.</div>
+          <div class="guide-btn" onclick="togglePost(this)">Learn More</div>
+          <div class="full-post">
+            <b>Steps:</b><br>
+            1. Pick a skill.<br>
+            2. Break into lessons.<br>
+            3. Record screen or camera.<br>
+            4. Edit & upload.<br>
+            5. Market to audience.<br>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== AI & AUTOMATION ========== -->
+  <div id="ai" class="tab-content">
+    <h3>🤖 AI & Automation Hustles</h3>
+    <div class="carousel">
+
+      <!-- AI Chatbot Services -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="AI Chatbot">
+        <div class="guide-content">
+          <div class="guide-title">Build AI Chatbots</div>
+          <div class="guide-desc">Create chatbots for small businesses to handle customer queries.</div>
+          <div class="guide-btn" onclick="togglePost(this)">Explore Guide</div>
+          <div class="full-post">
+            <b>Steps:</b><br>
+            1. Learn chatbot tools.<br>
+            2. Build demo bots.<br>
+            3. Pitch to local shops.<br>
+            4. Automate FAQs.<br>
+            5. Scale to multiple clients.<br>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automation Services -->
+      <div class="guide-card">
+        <img src="https://via.placeholder.com/250x150" alt="Automation">
+        <div class="guide-content">
+          <div class="guide-title">Offer Automation Services</div>
+          <div class="guide-desc">Help businesses automate email, social media, and sales.</div>
+          <div class="guide-btn" onclick="togglePost(this)">See Steps</div>
+          <div class="full-post">
+            <b>Steps:</b><br>
+            1. Learn Zapier or Make.com.<br>
+            2. Build automation workflows.<br>
+            3. Offer setup services.<br>
+            4. Show ROI to clients.<br>
+            5. Scale with monthly retainers.<br>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openTab(evt, tabName) {
+    var i, tabcontent, tabbtns;
+    tabcontent = document.getElementsByClassName("tab-content");
+    for (i=0; i<tabcontent.length; i++) { tabcontent[i].style.display="none"; }
+    tabbtns = document.getElementsByClassName("tab-btn");
+    for (i=0; i<tabbtns.length; i++) { tabbtns[i].classList.remove("active"); }
+    document.getElementById(tabName).style.display="block";
+    evt.currentTarget.classList.add("active");
+  }
+  function togglePost(el) {
+    var content = el.nextElementSibling;
+    content.style.display = (content.style.display === "block") ? "none" : "block";
+  }
+</script>
+<!-- ====== END LIBRARY ====== -->
+
+
+
 <!-- ===============================
  DeBeatzGH Premium Floating Banner
  GitHub Pages / Blogger Compatible
